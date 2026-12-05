@@ -32,6 +32,14 @@ from dsp import (
 )
 
 
+def mix_layers(*parts):
+    n = max(len(p) for p in parts)
+    out = np.zeros(n, dtype=np.float64)
+    for p in parts:
+        out[: len(p)] += p
+    return out
+
+
 def build_event_sound(e, rng):
     etype = e["type"]
     if etype == "ice_creak":
@@ -54,14 +62,14 @@ def build_event_sound(e, rng):
         d = 0.55
         click = hp(noise(d), 900) * env_exp(d, 0.004)
         brass = modal(click, [(680, 0.18, 1.0), (1420, 0.11, 0.7), (2350, 0.06, 0.4)])
-        return norm(click * 0.4 + brass * 0.8) * 0.6
+        return norm(mix_layers(click * 0.4, brass * 0.8)) * 0.6
 
     if etype == "gear_strain":
         d = 2.2
         t = time_axis(d)
         scrape = swept_bp(noise(d), 420 - 180 * (t / d), bw_ratio=0.22) * env_ar(d, 0.25, 1.2)
         groan = modal(scrape, [(145, 0.6, 1.0), (290, 0.4, 0.6)])
-        return norm(scrape * 0.5 + groan * 0.7) * 0.75
+        return norm(mix_layers(scrape * 0.5, groan * 0.7)) * 0.75
 
     if etype == "crystal_pulse":
         d = 1.8
@@ -81,14 +89,14 @@ def build_event_sound(e, rng):
         sub = sweep(np.linspace(130, 42, len(t))) * env_exp(d, 1.2)
         shimmer = modal(pink(d) * env_ar(d, 0.05, 2.2), [(440, 1.8, 0.8), (660, 1.5, 0.6), (880, 1.2, 0.5), (1320, 0.9, 0.35)])
         air = swept_bp(pink(d), np.linspace(2200, 380, len(t)), bw_ratio=0.4) * env_exp(d, 0.8)
-        return norm(saturate(sub * 0.9 + shimmer * 0.7 + air * 0.4, 1.3)) * 0.95
+        return norm(saturate(mix_layers(sub * 0.9, shimmer * 0.7, air * 0.4), 1.3)) * 0.95
 
     if etype == "crystal_flare":
         d = 3.0
         t = time_axis(d)
         rise = sweep(np.linspace(110, 440, len(t))) * env_ar(d, 1.2, 0.9)
         chime = modal(noise(d) * env_ar(d, 0.3, 1.5), [(523.25, 1.6, 1.0), (784.0, 1.4, 0.8), (1046.5, 1.2, 0.6)])
-        return norm(rise * 0.5 + chime * 0.8) * 0.85
+        return norm(mix_layers(rise * 0.5, chime * 0.8)) * 0.85
 
     if etype == "beam_clash":
         d = 5.5
@@ -96,7 +104,7 @@ def build_event_sound(e, rng):
         boom = sweep(np.linspace(110, 34, len(t))) * env_exp(d, 1.6)
         roar = lp(pink(d), 1400) * env_ar(d, 0.08, 2.8)
         choir = modal(pink(d) * env_ar(d, 0.2, 3.0), [(261.6, 2.5, 1.0), (392.0, 2.2, 0.7), (523.25, 2.0, 0.6)])
-        return norm(saturate(boom * 1.0 + roar * 0.6 + choir * 0.65, 1.4)) * 1.0
+        return norm(saturate(mix_layers(boom * 1.0, roar * 0.6, choir * 0.65), 1.4)) * 1.0
 
     if etype == "aurora_swell":
         d = 4.5
