@@ -46,7 +46,7 @@ def build_event_sound(e, rng):
         d = 2.6
         t = time_axis(d)
         f_curve = 180 + 340 * np.sin(np.pi * t / d) ** 2
-        whoosh = swept_bp(pink(d), f_curve, q=2.2) * env_ar(d, 0.9, 1.1)
+        whoosh = swept_bp(pink(d), f_curve, bw_ratio=0.35) * env_ar(d, 0.9, 1.1)
         hum = sweep(np.full_like(t, 110.0)) * env_ar(d, 0.8, 1.2) * 0.22
         return norm(whoosh * 0.8 + hum) * 0.55
 
@@ -59,7 +59,7 @@ def build_event_sound(e, rng):
     if etype == "gear_strain":
         d = 2.2
         t = time_axis(d)
-        scrape = swept_bp(noise(d), 420 - 180 * (t / d), q=4.5) * env_ar(d, 0.25, 1.2)
+        scrape = swept_bp(noise(d), 420 - 180 * (t / d), bw_ratio=0.22) * env_ar(d, 0.25, 1.2)
         groan = modal(scrape, [(145, 0.6, 1.0), (290, 0.4, 0.6)])
         return norm(scrape * 0.5 + groan * 0.7) * 0.75
 
@@ -80,7 +80,7 @@ def build_event_sound(e, rng):
         t = time_axis(d)
         sub = sweep(np.linspace(130, 42, len(t))) * env_exp(d, 1.2)
         shimmer = modal(pink(d) * env_ar(d, 0.05, 2.2), [(440, 1.8, 0.8), (660, 1.5, 0.6), (880, 1.2, 0.5), (1320, 0.9, 0.35)])
-        air = swept_bp(pink(d), np.linspace(2200, 380, len(t)), q=1.8) * env_exp(d, 0.8)
+        air = swept_bp(pink(d), np.linspace(2200, 380, len(t)), bw_ratio=0.4) * env_exp(d, 0.8)
         return norm(saturate(sub * 0.9 + shimmer * 0.7 + air * 0.4, 1.3)) * 0.95
 
     if etype == "crystal_flare":
@@ -107,7 +107,7 @@ def build_event_sound(e, rng):
         d = 6.5
         t = time_axis(d)
         turbine = sweep(np.linspace(88, 54, len(t))) * env_ar(d, 1.2, 2.5)
-        air = swept_bp(pink(d), np.linspace(650, 240, len(t)), q=2.0) * env_ar(d, 1.0, 2.5)
+        air = swept_bp(pink(d), np.linspace(650, 240, len(t)), bw_ratio=0.35) * env_ar(d, 1.0, 2.5)
         return norm(turbine * 0.75 + air * 0.55) * 0.75
 
     return None
