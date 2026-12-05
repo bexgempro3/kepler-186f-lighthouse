@@ -277,10 +277,25 @@ export function buildWorld(renderer) {
   const coneGeo = new THREE.ConeGeometry(7.5, 58, 24, 1, true);
   coneGeo.translate(0, -29, 0);
   coneGeo.rotateX(Math.PI / 2);
+
+  // Soft longitudinal fade texture so the volumetric cone never shows a hard far-end rim
+  const coneCanvas = document.createElement("canvas");
+  coneCanvas.width = 16;
+  coneCanvas.height = 128;
+  const cctx = coneCanvas.getContext("2d");
+  const grad = cctx.createLinearGradient(0, 0, 0, 128);
+  grad.addColorStop(0.0, "rgba(255,255,255,0.0)");
+  grad.addColorStop(0.65, "rgba(255,255,255,0.35)");
+  grad.addColorStop(1.0, "rgba(255,255,255,1.0)");
+  cctx.fillStyle = grad;
+  cctx.fillRect(0, 0, 16, 128);
+  const coneAlphaTex = new THREE.CanvasTexture(coneCanvas);
+
   const coneMat = new THREE.MeshBasicMaterial({
     color: PALETTE.beaconAmber,
+    alphaMap: coneAlphaTex,
     transparent: true,
-    opacity: 0.16,
+    opacity: 0.22,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
@@ -340,11 +355,15 @@ export function buildWorld(renderer) {
   ship.add(shipRing);
 
   const shipCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.75, 16, 12),
+    new THREE.SphereGeometry(0.85, 16, 12),
     new THREE.MeshBasicMaterial({ color: PALETTE.frostCyan })
   );
   shipCore.position.set(0, -0.4, 0);
   ship.add(shipCore);
+  const shipGlow = new THREE.PointLight(PALETTE.frostCyan, 16, 32, 1.4);
+  shipGlow.position.set(0, -1.0, 0);
+  ship.add(shipGlow);
+  ship.scale.setScalar(1.65);
   ship.position.set(18, 80, -36);
   ship.visible = false;
   scene.add(ship);

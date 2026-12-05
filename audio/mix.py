@@ -161,11 +161,12 @@ def main():
         sig = build_event_sound(e, rng)
         if sig is not None:
             matched += 1
+            sig = norm(sig, peak=0.38)
             add(
                 fx,
                 sig,
                 at_sec=e["t"],
-                gain=e.get("v", 1.0) * 0.68,
+                gain=e.get("v", 1.0) * 0.42,
                 pan=e.get("pan", float(rng.uniform(-0.3, 0.3))),
             )
     fx = room(fx, size=0.62, mix=0.28, damp=0.45)
