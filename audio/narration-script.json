@@ -1,0 +1,26 @@
+{
+  "voice": "Gacrux",
+  "defaultStyle": "calm poetic wonder",
+  "scenes": [
+    {
+      "style": "quiet awe, slow pace",
+      "text": "Di tepi samudra beku Kepler seratus delapan puluh enam F, sebuah mercusuar tua berdiri sendiri. Ribuan tahun setelah penciptanya pergi, cahayanya tetap berputar, mengirim sinyal ke langit yang bisu."
+    },
+    {
+      "style": "intimate, steady cadence",
+      "text": "Di balik kaca yang membeku, roda gigi kuningan terus berderit melawan badai. Inti kristalnya kian meredup, namun tak pernah padam."
+    },
+    {
+      "style": "hushed suspense, sudden wonder",
+      "text": "<short pause> Lalu pada suatu malam, sinarnya terhenti. <short pause> Dan dari balik awan badai, sebuah kilatan biru turun menjawab penantiannya."
+    },
+    {
+      "style": "triumphant, soaring emotion",
+      "text": "Mercusuar itu pun bangkit! Inti kristalnya menyala keemasan, menembakkan pilar cahaya menembus langit, menyalakan aurora di seluruh samudra es."
+    },
+    {
+      "style": "warm, peaceful resolution",
+      "text": "Di cakrawala, sebuah kapal penjelajah turun perlahan. Penantian seribu tahun akhirnya terjawab, dan ia tak lagi sendirian."
+    }
+  ]
+}

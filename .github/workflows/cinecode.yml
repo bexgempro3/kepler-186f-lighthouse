@@ -1,0 +1,129 @@
+name: Cinecode Render Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "lookdev (QA stills only) or full (QA + full film render)"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - lookdev
+          - full
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      total_frames: ${{ steps.meta.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+          pip install --quiet numpy scipy soundfile
+      - name: Fetch CC0 SFX & Build Hybrid Audio Mix
+        run: |
+          mkdir -p assets/sfx out/lookdev out/qa
+          node scripts/cinecode/sfx.mjs get --url "https://cdn.freesound.org/previews/670/670682_14597403-hq.mp3" --trim 0:24 --out assets/sfx/arctic_wind.wav
+          node scripts/cinecode/sfx.mjs get --url "https://cdn.freesound.org/previews/177/177217_2337290-hq.mp3" --trim 0:3.5 --out assets/sfx/ice_crack_a.wav
+          node scripts/cinecode/sfx.mjs get --url "https://cdn.freesound.org/previews/177/177211_2337290-hq.mp3" --trim 0:3.5 --out assets/sfx/ice_crack_b.wav
+          node scripts/cinecode/events.mjs . --out audio/events.json --angle swiftshader
+          python3 audio/mix.py
+      - name: Render Look-Dev, QA Contact Sheets & Style Reference
+        run: |
+          node scripts/cinecode/still.mjs . 4.0 20.0 33.5 42.0 56.0 --size 1280x720 --out out/lookdev --angle swiftshader
+          node scripts/cinecode/still.mjs . --count 9 --size 1280x720 --scale 0.5 --sheet out/qa/contact-scenes.jpg --angle swiftshader
+          node scripts/cinecode/still.mjs . --range 38.5:41.0:0.5 --size 1280x720 --scale 0.5 --sheet out/qa/contact-motion.jpg --angle swiftshader
+          node scripts/cinecode/still.mjs . 4.0 20.0 42.0 56.0 --size 1280x720 --scale 0.75 --sheet style-ref.jpg --cols 2 --angle swiftshader
+      - name: Compute frame count
+        id: meta
+        run: |
+          TF=$(node -e 'const d=JSON.parse(require("fs").readFileSync("audio/events.json","utf8")); console.log(Math.ceil(d.dur * 24))')
+          echo "total_frames=$TF" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-and-audio
+          retention-days: 1
+          path: |
+            audio/mix.wav
+            audio/events.json
+            out/lookdev/
+            out/qa/
+            style-ref.jpg
+
+  render:
+    needs: bundle
+    if: ${{ inputs.mode == 'full' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright & Three
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+      - name: Render Chunk ${{ matrix.chunk }}
+        run: |
+          TOTAL=${{ needs.bundle.outputs.total_frames }}
+          CHUNKS=12
+          PER=$(( (TOTAL + CHUNKS - 1) / CHUNKS ))
+          START=$(( ${{ matrix.chunk }} * PER ))
+          END=$(( START + PER ))
+          if [ "$END" -gt "$TOTAL" ]; then END=$TOTAL; fi
+          PADDED=$(printf "%02d" ${{ matrix.chunk }})
+          node scripts/render-chunk.mjs . --start-frame "$START" --end-frame "$END" --fps 24 --size 1280x720 --crf 22 --preset fast --angle swiftshader --out "out/chunk_${PADDED}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          retention-days: 1
+          path: out/chunk_*.mp4
+
+  merge:
+    needs: [bundle, render]
+    if: ${{ inputs.mode == 'full' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Concatenate chunks & Mux two-pass -14 LUFS audio
+        run: |
+          mkdir -p out
+          ls -1 artifacts/chunk-*/chunk_*.mp4 | sort | sed "s|^|file '|;s|$|'|" > concat.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -c copy out/video_only.mp4
+
+          AUDIO="artifacts/qa-and-audio/audio/mix.wav"
+          STATS=$(ffmpeg -hide_banner -i "$AUDIO" -af "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json" -f null - 2>&1 | awk '/\{/,/\}/')
+          MI=$(echo "$STATS" | node -e 'const s=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(s.input_i)')
+          MTP=$(echo "$STATS" | node -e 'const s=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(s.input_tp)')
+          MLRA=$(echo "$STATS" | node -e 'const s=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(s.input_lra)')
+          MTH=$(echo "$STATS" | node -e 'const s=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(s.input_thresh)')
+          MOFF=$(echo "$STATS" | node -e 'const s=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(s.target_offset)')
+
+          ffmpeg -y -loglevel error -i out/video_only.mp4 -i "$AUDIO" \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+            -af "loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=${MI}:measured_TP=${MTP}:measured_LRA=${MLRA}:measured_thresh=${MTH}:offset=${MOFF},aformat=sample_rates=48000:channel_layouts=stereo,apad" \
+            -shortest -movflags +faststart out/film.mp4
+
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels -of json out/film.mp4
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          retention-days: 7
+          path: out/film.mp4

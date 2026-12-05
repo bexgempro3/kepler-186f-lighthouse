@@ -1,0 +1,434 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 59.09000192,
+  "text": " Di tepi samudera beku Kepler 186F, sebuah mercusuar tua berdiri sendiri. Ribuan tahun setelah penciptanya pergi, cahayanya tetap berputar, mengirim sinyal ke langit yang bisu. Di balik kaca yang membeku, roda gigi kuningan terus berderit melawan badai. Inti kristalnya kian meredup, namun tak pernah padam. Lalu pada suatu malam, Sampai jumpa di video selanjutnya.",
+  "words": [
+    {
+      "word": "Di",
+      "start": 0,
+      "end": 0.44
+    },
+    {
+      "word": "tepi",
+      "start": 0.44,
+      "end": 0.8
+    },
+    {
+      "word": "samudera",
+      "start": 0.8,
+      "end": 1.44
+    },
+    {
+      "word": "beku",
+      "start": 1.44,
+      "end": 1.8
+    },
+    {
+      "word": "Kepler",
+      "start": 1.8,
+      "end": 2.38
+    },
+    {
+      "word": "186F,",
+      "start": 2.38,
+      "end": 4.84
+    },
+    {
+      "word": "sebuah",
+      "start": 4.84,
+      "end": 5.16
+    },
+    {
+      "word": "mercusuar",
+      "start": 5.16,
+      "end": 5.72
+    },
+    {
+      "word": "tua",
+      "start": 5.72,
+      "end": 6
+    },
+    {
+      "word": "berdiri",
+      "start": 6,
+      "end": 6.48
+    },
+    {
+      "word": "sendiri.",
+      "start": 6.48,
+      "end": 8.14
+    },
+    {
+      "word": "Ribuan",
+      "start": 8.14,
+      "end": 8.6
+    },
+    {
+      "word": "tahun",
+      "start": 8.6,
+      "end": 9.18
+    },
+    {
+      "word": "setelah",
+      "start": 9.18,
+      "end": 9.54
+    },
+    {
+      "word": "penciptanya",
+      "start": 9.54,
+      "end": 10.1
+    },
+    {
+      "word": "pergi,",
+      "start": 10.1,
+      "end": 11.24
+    },
+    {
+      "word": "cahayanya",
+      "start": 11.24,
+      "end": 11.68
+    },
+    {
+      "word": "tetap",
+      "start": 11.68,
+      "end": 12.08
+    },
+    {
+      "word": "berputar,",
+      "start": 12.08,
+      "end": 13.2
+    },
+    {
+      "word": "mengirim",
+      "start": 13.2,
+      "end": 13.48
+    },
+    {
+      "word": "sinyal",
+      "start": 13.48,
+      "end": 13.86
+    },
+    {
+      "word": "ke",
+      "start": 13.86,
+      "end": 14.04
+    },
+    {
+      "word": "langit",
+      "start": 14.04,
+      "end": 14.38
+    },
+    {
+      "word": "yang",
+      "start": 14.38,
+      "end": 14.54
+    },
+    {
+      "word": "bisu.",
+      "start": 14.54,
+      "end": 15.5
+    },
+    {
+      "word": "Di",
+      "start": 15.5,
+      "end": 16.36
+    },
+    {
+      "word": "balik",
+      "start": 16.36,
+      "end": 16.58
+    },
+    {
+      "word": "kaca",
+      "start": 16.58,
+      "end": 16.96
+    },
+    {
+      "word": "yang",
+      "start": 16.96,
+      "end": 17.16
+    },
+    {
+      "word": "membeku,",
+      "start": 17.16,
+      "end": 18.28
+    },
+    {
+      "word": "roda",
+      "start": 18.28,
+      "end": 18.6
+    },
+    {
+      "word": "gigi",
+      "start": 18.6,
+      "end": 18.9
+    },
+    {
+      "word": "kuningan",
+      "start": 18.9,
+      "end": 19.38
+    },
+    {
+      "word": "terus",
+      "start": 19.38,
+      "end": 19.82
+    },
+    {
+      "word": "berderit",
+      "start": 19.82,
+      "end": 20.3
+    },
+    {
+      "word": "melawan",
+      "start": 20.3,
+      "end": 20.82
+    },
+    {
+      "word": "badai.",
+      "start": 20.82,
+      "end": 22.3
+    },
+    {
+      "word": "Inti",
+      "start": 22.3,
+      "end": 22.62
+    },
+    {
+      "word": "kristalnya",
+      "start": 22.62,
+      "end": 23.08
+    },
+    {
+      "word": "kian",
+      "start": 23.08,
+      "end": 23.52
+    },
+    {
+      "word": "meredup,",
+      "start": 23.52,
+      "end": 24.64
+    },
+    {
+      "word": "namun",
+      "start": 24.64,
+      "end": 24.98
+    },
+    {
+      "word": "tak",
+      "start": 24.98,
+      "end": 25.22
+    },
+    {
+      "word": "pernah",
+      "start": 25.22,
+      "end": 25.68
+    },
+    {
+      "word": "padam.",
+      "start": 25.68,
+      "end": 27.36
+    },
+    {
+      "word": "Lalu",
+      "start": 27.36,
+      "end": 27.86
+    },
+    {
+      "word": "pada",
+      "start": 27.86,
+      "end": 28.5
+    },
+    {
+      "word": "suatu",
+      "start": 28.5,
+      "end": 28.74
+    },
+    {
+      "word": "malam,",
+      "start": 28.74,
+      "end": 29.96
+    },
+    {
+      "word": "Sampai",
+      "start": 53.6,
+      "end": 53.62
+    },
+    {
+      "word": "jumpa",
+      "start": 53.62,
+      "end": 53.78
+    },
+    {
+      "word": "di",
+      "start": 53.78,
+      "end": 59.46
+    },
+    {
+      "word": "video",
+      "start": 59.46,
+      "end": 59.48
+    },
+    {
+      "word": "selanjutnya.",
+      "start": 59.48,
+      "end": 59.56
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 30,
+      "text": " Di tepi samudera beku Kepler 186F, sebuah mercusuar tua berdiri sendiri. Ribuan tahun setelah penciptanya pergi, cahayanya tetap berputar, mengirim sinyal ke langit yang bisu. Di balik kaca yang membeku, roda gigi kuningan terus berderit melawan badai. Inti kristalnya kian meredup, namun tak pernah padam. Lalu pada suatu malam,",
+      "tokens": [
+        50365,
+        8789,
+        535,
+        22630,
+        3247,
+        532,
+        1663,
+        312,
+        5279,
+        3189,
+        22732,
+        2443,
+        21,
+        37,
+        11,
+        369,
+        6021,
+        545,
+        3551,
+        1149,
+        20766,
+        33578,
+        5948,
+        67,
+        12988,
+        39536,
+        13,
+        497,
+        897,
+        6139,
+        34656,
+        992,
+        338,
+        545,
+        3435,
+        537,
+        662,
+        8791,
+        46857,
+        11,
+        269,
+        545,
+        320,
+        8791,
+        23319,
+        569,
+        5948,
+        2582,
+        289,
+        11,
+        15330,
+        37465,
+        3343,
+        7265,
+        803,
+        2265,
+        270,
+        5581,
+        7393,
+        84,
+        13,
+        413,
+        72,
+        3119,
+        1035,
+        350,
+        6628,
+        5581,
+        1334,
+        650,
+        5279,
+        11,
+        744,
+        2675,
+        8741,
+        72,
+        8215,
+        278,
+        282,
+        35977,
+        5948,
+        1068,
+        270,
+        4795,
+        41814,
+        1578,
+        1301,
+        13,
+        286,
+        580,
+        72,
+        350,
+        12940,
+        38656,
+        350,
+        952,
+        3551,
+        292,
+        1010,
+        11,
+        8835,
+        409,
+        991,
+        41136,
+        6887,
+        335,
+        13,
+        441,
+        4929,
+        26069,
+        459,
+        20546,
+        2806,
+        335,
+        11
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.025943507,
+      "compression_ratio": 1.4932127,
+      "no_speech_prob": 0.0016260147
+    },
+    {
+      "id": 1,
+      "seek": 3000,
+      "start": 30,
+      "end": 59.08,
+      "text": " Sampai jumpa di video selanjutnya.",
+      "tokens": [
+        50365,
+        318,
+        1215,
+        1301,
+        3012,
+        64,
+        1026,
+        960,
+        5851,
+        282,
+        44090,
+        7457,
+        13,
+        51819
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.39021155,
+      "compression_ratio": 0.85365856,
+      "no_speech_prob": 0.0000911355
+    }
+  ]
+}
